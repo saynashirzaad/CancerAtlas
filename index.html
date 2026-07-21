@@ -1,0 +1,1260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Cancer Atlas</title>
+
+  <link
+    rel="stylesheet"
+    href="css/style.css"
+  >
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/lucide-static@latest/font/lucide.css"
+/>
+
+</head>
+
+<body>
+
+  <!-- =========================
+       SIDEBAR
+  ========================== -->
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-logo">✦</div>
+
+      <div class="brand-text">
+        <h1>Cancer Atlas</h1>
+        <p>Explore. Understand. Compare.</p>
+      </div>
+    </div>
+
+   <nav class="main-navigation">
+
+  <button
+    type="button"
+    class="navigation-item active"
+    data-page="atlas"
+  >
+    <span class="navigation-icon">⌂</span>
+    <span class="navigation-text">Home</span>
+  </button>
+
+  <button
+    type="button"
+    class="navigation-item"
+    data-page="atlas"
+  >
+    <span class="navigation-icon">♙</span>
+    <span class="navigation-text">Body Atlas</span>
+  </button>
+
+  <button
+    type="button"
+    class="navigation-item"
+    data-page="compare"
+  >
+    <span class="navigation-icon">⚖</span>
+    <span class="navigation-text">Compare Cancers</span>
+  </button>
+
+  <button
+    type="button"
+    class="navigation-item"
+    data-page="statistics"
+  >
+    <span class="navigation-icon">▥</span>
+    <span class="navigation-text">Statistics</span>
+  </button>
+
+</nav>
+    <div class="sidebar-divider"></div>
+
+    <!-- CANCER GROUPS -->
+
+    <section class="sidebar-section cancer-groups">
+
+      <h2>Cancer Groups</h2>
+
+      <button
+        type="button"
+        class="group-filter active"
+        data-group="all"
+      >
+        <span class="group-color all-color"></span>
+        <span>All cancers</span>
+      </button>
+
+      <button
+        type="button"
+        class="group-filter"
+        data-group="Female reproductive & breast"
+      >
+        <span class="group-color breast-color"></span>
+        <span>Female reproductive & breast</span>
+      </button>
+
+      <button
+        type="button"
+        class="group-filter"
+        data-group="Digestive system"
+      >
+        <span class="group-color digestive-color"></span>
+        <span>Digestive system</span>
+      </button>
+
+      <button
+        type="button"
+        class="group-filter"
+        data-group="Respiratory system"
+      >
+        <span class="group-color respiratory-color"></span>
+        <span>Respiratory system</span>
+      </button>
+
+      <button
+        type="button"
+        class="group-filter"
+        data-group="Urinary system"
+      >
+        <span class="group-color urinary-color"></span>
+        <span>Urinary system</span>
+      </button>
+
+      <button
+        type="button"
+        class="group-filter"
+        data-group="Nervous system"
+      >
+        <span class="group-color nervous-color"></span>
+        <span>Nervous system</span>
+      </button>
+
+    </section>
+
+    <!-- ADVANCED FILTERS -->
+
+    <section class="sidebar-section advanced-filters">
+
+      <h2>Advanced Filters</h2>
+
+      <label for="molecularFilter">
+        Molecular definition
+      </label>
+
+      <select id="molecularFilter">
+        <option value="">
+          All records
+        </option>
+
+        <option value="yes">
+          Molecularly defined
+        </option>
+
+        <option value="no">
+          Not molecularly defined
+        </option>
+      </select>
+
+      <label for="reviewFilter">
+        Scientific review
+      </label>
+
+      <select id="reviewFilter">
+        <option value="">
+          All records
+        </option>
+
+        <option value="correct">
+          Reviewed and correct
+        </option>
+
+        <option value="pending">
+          Review pending
+        </option>
+      </select>
+
+    </section>
+
+    <div class="sidebar-help">
+      <div class="help-icon">💡</div>
+
+      <p>
+        Hover over an organ to see related records.
+        Click an organ to filter the cancer list.
+      </p>
+    </div>
+
+  </aside>
+
+  <!-- =========================
+       MAIN CONTENT
+  ========================== -->
+
+  <main class="main-content">
+
+    <header class="top-header">
+
+      <div class="top-header-title">
+        <h2>Body Atlas</h2>
+        <p>Explore cancers by anatomical location</p>
+      </div>
+
+      <div class="header-actions">
+
+        <div class="search-wrapper">
+          <span class="search-icon">⌕</span>
+
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search cancer, gene, organ..."
+            autocomplete="off"
+          >
+        </div>
+
+        <button
+          id="resetButton"
+          type="button"
+          class="icon-button"
+          title="Reset all filters"
+          aria-label="Reset all filters"
+        >
+          ↻
+        </button>
+
+      </div>
+
+    </header>
+    <section
+  id="statisticsPage"
+  class="statistics-page page-view hidden"
+>
+  <!-- STATISTICS HEADER -->
+
+  <div class="statistics-header">
+
+    <div class="statistics-heading">
+
+      <span class="page-eyebrow">
+        Dataset overview
+      </span>
+
+      <div class="statistics-title-row">
+
+        <div class="statistics-title-icon">
+          <i class="icon lucide lucide-chart-no-axes-column"></i>
+        </div>
+
+        <div>
+          <h2>Statistics Dashboard</h2>
+
+          <p>
+            A summary of cancer records, anatomical distribution,
+            molecular classification and scientific review status.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <button
+      id="closeStatisticsButton"
+      type="button"
+      class="secondary-button statistics-back-button"
+    >
+      <i class="icon lucide lucide-arrow-left"></i>
+      Back to Body Atlas
+    </button>
+
+  </div>
+
+  <!-- SUMMARY CARDS -->
+
+  <div class="statistics-summary-grid">
+
+    <article class="statistics-summary-card">
+
+      <div class="statistics-card-icon purple-stat-icon">
+        <i class="icon lucide lucide-dna"></i>
+      </div>
+
+      <div class="statistics-card-content">
+        <span>Total cancer records</span>
+        <strong id="statTotalCancers">0</strong>
+        <small>Records available in the atlas</small>
+      </div>
+
+    </article>
+
+    <article class="statistics-summary-card">
+
+      <div class="statistics-card-icon blue-stat-icon">
+        <i class="icon lucide lucide-map-pinned"></i>
+      </div>
+
+      <div class="statistics-card-content">
+        <span>Organs represented</span>
+        <strong id="statTotalOrgans">0</strong>
+        <small>Unique primary anatomical sites</small>
+      </div>
+
+    </article>
+
+    <article class="statistics-summary-card">
+
+      <div class="statistics-card-icon pink-stat-icon">
+        <i class="icon lucide lucide-microscope"></i>
+      </div>
+
+      <div class="statistics-card-content">
+        <span>Molecularly defined</span>
+        <strong id="statMolecularCount">0</strong>
+        <small id="statMolecularPercent">0% of all records</small>
+      </div>
+
+    </article>
+
+    <article class="statistics-summary-card">
+
+      <div class="statistics-card-icon green-stat-icon">
+        <i class="icon lucide lucide-badge-check"></i>
+      </div>
+
+      <div class="statistics-card-content">
+        <span>Scientifically reviewed</span>
+        <strong id="statReviewedCount">0</strong>
+        <small id="statReviewedPercent">0% of all records</small>
+      </div>
+
+    </article>
+
+  </div>
+
+  <!-- MAIN STATISTICS GRID -->
+
+  <div class="statistics-dashboard-grid">
+
+    <!-- CANCER GROUPS -->
+
+    <article class="statistics-panel statistics-groups-panel">
+
+      <div class="statistics-panel-header">
+
+        <div>
+          <span class="statistics-panel-label">
+            Distribution
+          </span>
+
+          <h3>Cancer groups</h3>
+        </div>
+
+        <div class="statistics-panel-icon">
+          <i class="icon lucide lucide-layers-3"></i>
+        </div>
+
+      </div>
+
+      <div
+        id="statisticsGroupBars"
+        class="statistics-bars"
+      ></div>
+
+    </article>
+
+    <!-- MOLECULAR STATUS -->
+
+    <article class="statistics-panel">
+
+      <div class="statistics-panel-header">
+
+        <div>
+          <span class="statistics-panel-label">
+            Classification
+          </span>
+
+          <h3>Molecular definition</h3>
+        </div>
+
+        <div class="statistics-panel-icon">
+          <i class="icon lucide lucide-dna"></i>
+        </div>
+
+      </div>
+
+      <div class="status-statistics-list">
+
+        <div class="status-statistics-item">
+
+          <div class="status-statistics-heading">
+            <span class="status-dot molecular-yes-dot"></span>
+            <span>Molecularly defined</span>
+
+            <strong id="molecularYesCount">
+              0
+            </strong>
+          </div>
+
+          <div class="statistics-progress-track">
+            <span
+              id="molecularYesBar"
+              class="statistics-progress-fill molecular-yes-bar"
+            ></span>
+          </div>
+
+          <small id="molecularYesPercent">
+            0%
+          </small>
+
+        </div>
+
+        <div class="status-statistics-item">
+
+          <div class="status-statistics-heading">
+            <span class="status-dot molecular-no-dot"></span>
+            <span>Not molecularly defined</span>
+
+            <strong id="molecularNoCount">
+              0
+            </strong>
+          </div>
+
+          <div class="statistics-progress-track">
+            <span
+              id="molecularNoBar"
+              class="statistics-progress-fill molecular-no-bar"
+            ></span>
+          </div>
+
+          <small id="molecularNoPercent">
+            0%
+          </small>
+
+        </div>
+
+      </div>
+
+    </article>
+
+    <!-- REVIEW STATUS -->
+
+    <article class="statistics-panel">
+
+      <div class="statistics-panel-header">
+
+        <div>
+          <span class="statistics-panel-label">
+            Data quality
+          </span>
+
+          <h3>Scientific review</h3>
+        </div>
+
+        <div class="statistics-panel-icon">
+          <i class="icon lucide lucide-clipboard-check"></i>
+        </div>
+
+      </div>
+
+      <div class="review-statistics-cards">
+
+        <div class="review-statistics-card reviewed-stat-card">
+
+          <div class="review-statistics-icon">
+            <i class="icon lucide lucide-circle-check"></i>
+          </div>
+
+          <span>Reviewed</span>
+          <strong id="reviewedRecordsCount">0</strong>
+          <small id="reviewedRecordsPercent">0%</small>
+
+        </div>
+
+        <div class="review-statistics-card pending-stat-card">
+
+          <div class="review-statistics-icon">
+            <i class="icon lucide lucide-clock-3"></i>
+          </div>
+
+          <span>Pending</span>
+          <strong id="pendingRecordsCount">0</strong>
+          <small id="pendingRecordsPercent">0%</small>
+
+        </div>
+
+      </div>
+
+    </article>
+
+    <!-- MOST REPRESENTED ORGANS -->
+
+    <article class="statistics-panel statistics-organs-panel">
+
+      <div class="statistics-panel-header">
+
+        <div>
+          <span class="statistics-panel-label">
+            Anatomical overview
+          </span>
+
+          <h3>Most represented organs</h3>
+        </div>
+
+        <div class="statistics-panel-icon">
+          <i class="icon lucide lucide-list-ordered"></i>
+        </div>
+
+      </div>
+
+      <div
+        id="statisticsOrganList"
+        class="statistics-organ-list"
+      ></div>
+
+    </article>
+
+  </div>
+
+  <!-- DATASET FOOTER -->
+
+  <div class="statistics-dataset-footer">
+
+    <div class="dataset-footer-item">
+      <i class="icon lucide lucide-database"></i>
+
+      <div>
+        <span>Dataset</span>
+        <strong>Cancer Atlas</strong>
+      </div>
+    </div>
+
+    <div class="dataset-footer-item">
+      <i class="icon lucide lucide-file-text"></i>
+
+      <div>
+        <span>Available records</span>
+        <strong id="footerRecordCount">0 records</strong>
+      </div>
+    </div>
+
+    <div class="dataset-footer-item">
+      <i class="icon lucide lucide-refresh-cw"></i>
+
+      <div>
+        <span>Statistics</span>
+        <strong>Generated automatically</strong>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+<section
+  id="comparePage"
+  class="page-view hidden"
+>
+  <div class="compare-header">
+
+    <div class="compare-title-block">
+      <span class="page-eyebrow">
+        Comparison workspace
+      </span>
+
+      <div class="compare-title-row">
+        <div class="compare-title-icon">⚖</div>
+
+        <div>
+          <h2>Compare Cancers</h2>
+
+          <p>
+            Compare biological, molecular and clinical
+            characteristics across up to three cancer records.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <button
+      id="closeCompareButton"
+      type="button"
+      class="secondary-button back-button"
+    >
+      <span>←</span>
+      Back to Body Atlas
+    </button>
+
+  </div>
+
+  <div class="compare-selection-panel">
+
+    <div class="compare-selection-header">
+      <div>
+        <span class="selection-step">Step 1</span>
+        <h3>Select cancers</h3>
+      </div>
+
+      <p>
+        Choose at least two cancer records to generate a comparison.
+      </p>
+    </div>
+
+    <div class="compare-controls">
+
+      <label class="compare-select-card">
+        <span class="compare-card-number">01</span>
+        <span class="compare-card-label">Cancer A</span>
+
+        <select id="compareSelect1">
+          <option value="">
+            Select first cancer
+          </option>
+        </select>
+      </label>
+
+      <div class="compare-vs">VS</div>
+
+      <label class="compare-select-card">
+        <span class="compare-card-number">02</span>
+        <span class="compare-card-label">Cancer B</span>
+
+        <select id="compareSelect2">
+          <option value="">
+            Select second cancer
+          </option>
+        </select>
+      </label>
+
+      <div class="compare-vs compare-vs-optional">+</div>
+
+      <label class="compare-select-card optional-card">
+        <span class="compare-card-number">03</span>
+        <span class="compare-card-label">
+          Cancer C
+          <small>Optional</small>
+        </span>
+
+        <select id="compareSelect3">
+          <option value="">
+            Add optional third cancer
+          </option>
+        </select>
+      </label>
+
+    </div>
+
+    <div class="compare-actions">
+
+      <div class="compare-helper">
+        <span class="helper-dot"></span>
+        Select different records for a meaningful comparison.
+      </div>
+
+      <button
+        id="clearComparisonButton"
+        type="button"
+        class="secondary-button clear-button"
+      >
+        ↻ Clear comparison
+      </button>
+
+    </div>
+
+  </div>
+
+  <div
+    id="compareEmpty"
+    class="compare-empty"
+  >
+    <div class="compare-empty-icon">⌁</div>
+
+    <h3>Select two cancers to begin</h3>
+
+    <p>
+      Choose cancer records from the selectors above.
+      Their biological and clinical features will appear
+      in a structured comparison table.
+    </p>
+  </div>
+
+  <div
+    id="comparisonTable"
+    class="comparison-table hidden"
+  ></div>
+
+</section>
+
+<section
+  id="atlasPage"
+  class="workspace page-view"
+>
+      <!-- =========================
+           BODY ATLAS PANEL
+      ========================== -->
+
+      <section class="atlas-panel">
+
+        <div class="atlas-toolbar">
+
+          <span id="atlasMessage">
+            Select a body region
+          </span>
+
+          <button
+            id="clearOrganButton"
+            type="button"
+          >
+            Clear selection
+          </button>
+
+        </div>
+
+        <div class="atlas-stage">
+
+          <div class="body-image-wrapper">
+
+            <img
+              src="images/body-atlas.png"
+              alt="Interactive human body atlas"
+              class="body-atlas-image"
+            >
+
+            <button
+              type="button"
+              class="body-hotspot brain-hotspot"
+              data-region="brain"
+              data-label="Brain"
+              aria-label="Brain"
+            ></button>
+
+            <button
+              type="button"
+              class="body-hotspot thyroid-hotspot"
+              data-region="thyroid"
+              data-label="Thyroid"
+              aria-label="Thyroid"
+            ></button>
+
+            <button
+              type="button"
+              class="body-hotspot lung-hotspot"
+              data-region="lung"
+              data-label="Lung"
+              aria-label="Lung"
+            ></button>
+
+            <button
+              type="button"
+              class="body-hotspot breast-hotspot"
+              data-region="breast"
+              data-label="Breast"
+              aria-label="Breast"
+            ></button>
+
+            <button
+              type="button"
+              class="body-hotspot liver-hotspot"
+              data-region="liver"
+              data-label="Liver"
+              aria-label="Liver"
+            ></button>
+
+            <button
+              type="button"
+              class="body-hotspot stomach-hotspot"
+              data-region="stomach"
+              data-label="Stomach"
+              aria-label="Stomach"
+            ></button>
+
+            <button
+              type="button"
+              class="body-hotspot pancreas-hotspot"
+              data-region="pancreas"
+              data-label="Pancreas"
+              aria-label="Pancreas"
+            ></button>
+
+            <button
+              type="button"
+              class="body-hotspot kidney-hotspot"
+              data-region="kidney"
+              data-label="Kidney"
+              aria-label="Kidney"
+            ></button>
+
+            <button
+              type="button"
+              class="body-hotspot intestine-hotspot"
+              data-region="intestine"
+              data-label="Intestine"
+              aria-label="Intestine"
+            ></button>
+
+            <button
+              type="button"
+              class="body-hotspot uterus-hotspot"
+              data-region="uterus"
+              data-label="Uterus"
+              aria-label="Uterus"
+            ></button>
+
+            <button
+              type="button"
+              class="body-hotspot ovary-hotspot"
+              data-region="ovary"
+              data-label="Ovary"
+              aria-label="Ovary"
+            ></button>
+
+            <button
+              type="button"
+              class="body-hotspot urinary-bladder-hotspot"
+              data-region="urinary_bladder"
+              data-label="Urinary bladder"
+              aria-label="Urinary bladder"
+            ></button>
+
+          </div>
+
+          <div
+            id="organTooltip"
+            class="organ-tooltip"
+          ></div>
+
+        </div>
+
+      </section>
+
+      <!-- =========================
+           REGION / CANCER LIST PANEL
+      ========================== -->
+
+      <aside class="region-panel">
+
+        <div class="region-header">
+
+          <div
+            id="regionIcon"
+            class="region-icon"
+          >
+            ✦
+          </div>
+
+          <div class="region-heading-text">
+
+            <h2 id="regionTitle">
+              All cancers
+            </h2>
+
+            <p id="regionCount">
+              Browse all available cancer records
+            </p>
+
+          </div>
+
+        </div>
+
+        <div
+          id="cancerList"
+          class="cancer-list"
+        ></div>
+
+        <div class="region-about">
+
+          <h3>About this region</h3>
+
+          <p id="regionDescription">
+            Select a body region, cancer group, or search term.
+          </p>
+
+        </div>
+
+      </aside>
+
+      <!-- =========================
+           CANCER DETAIL PANEL
+      ========================== -->
+
+      <aside class="details-panel">
+
+        <div
+          id="detailsEmpty"
+          class="details-empty"
+        >
+
+          <div class="details-empty-icon">
+            ⌁
+          </div>
+
+          <h2>Select a cancer</h2>
+
+          <p>
+            Choose a cancer from the middle panel
+            to see its biological and clinical information.
+          </p>
+
+        </div>
+
+        <article
+          id="cancerDetails"
+          class="cancer-details hidden"
+        >
+
+          <!-- DETAIL HEADER -->
+
+          <div class="details-heading">
+
+            <div
+              id="detailIcon"
+              class="detail-icon"
+            >
+              ✦
+            </div>
+
+            <div class="details-title-area">
+
+              <span class="details-label">
+                Cancer detail page
+              </span>
+
+              <h2 id="detailName"></h2>
+
+              <div class="detail-tags">
+                <span id="detailGroup"></span>
+                <span id="detailLevel"></span>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- TABS -->
+
+          <div
+            class="detail-tabs"
+            role="tablist"
+            aria-label="Cancer details"
+          >
+
+            <button
+              type="button"
+              class="detail-tab active"
+              data-tab="overview"
+              role="tab"
+              aria-selected="true"
+            >
+              Overview
+            </button>
+
+            <button
+              type="button"
+              class="detail-tab"
+              data-tab="molecular"
+              role="tab"
+              aria-selected="false"
+            >
+              Molecular
+            </button>
+
+            <button
+              type="button"
+              class="detail-tab"
+              data-tab="metastasis"
+              role="tab"
+              aria-selected="false"
+            >
+              Metastasis
+            </button>
+
+            <button
+              type="button"
+              class="detail-tab"
+              data-tab="references"
+              role="tab"
+              aria-selected="false"
+            >
+              References
+            </button>
+
+          </div>
+
+          <!-- OVERVIEW PANEL -->
+
+          <section
+            class="detail-tab-panel active"
+            data-panel="overview"
+          >
+
+            <div class="detail-grid">
+
+              <div class="detail-card">
+                <span>Organ</span>
+                <strong id="detailOrgan"></strong>
+              </div>
+
+              <div class="detail-card">
+                <span>Histology</span>
+                <strong id="detailHistology"></strong>
+              </div>
+
+              <div class="detail-card">
+                <span>Cell of origin</span>
+                <strong id="detailCellOrigin"></strong>
+              </div>
+
+              <div class="detail-card">
+                <span>Differentiation</span>
+                <strong id="detailDifferentiation"></strong>
+              </div>
+
+              <div class="detail-card">
+                <span>Hormonal category</span>
+                <strong id="detailHormonal"></strong>
+              </div>
+
+              <div class="detail-card">
+                <span>Hormone receptors</span>
+                <strong id="detailHormoneReceptor"></strong>
+              </div>
+
+              <div class="detail-card">
+                <span>Molecularly defined</span>
+                <strong id="detailMolecular"></strong>
+              </div>
+
+              <div class="detail-card">
+                <span>Sex predilection</span>
+                <strong id="detailSex"></strong>
+              </div>
+
+            </div>
+
+            <section class="details-section">
+
+              <h3>Common driver genes</h3>
+
+              <div
+                id="detailGenes"
+                class="gene-tags"
+              ></div>
+
+            </section>
+
+            <section class="details-section two-column-info">
+
+              <div>
+                <h3>Inheritance pattern</h3>
+                <p id="detailInheritance"></p>
+              </div>
+
+              <div>
+                <h3>Virus association</h3>
+                <p id="detailVirus"></p>
+              </div>
+
+            </section>
+
+            <section class="details-section">
+
+              <h3>Classification notes</h3>
+
+              <p id="detailClassification"></p>
+
+            </section>
+
+          </section>
+
+          <!-- MOLECULAR PANEL -->
+
+          <section
+            class="detail-tab-panel"
+            data-panel="molecular"
+            hidden
+          >
+
+            <div class="detail-grid">
+
+              <div class="detail-card">
+                <span>Molecularly defined</span>
+                <strong id="molecularDefined"></strong>
+              </div>
+
+              <div class="detail-card">
+                <span>Alteration type</span>
+                <strong id="molecularAlterationType"></strong>
+              </div>
+
+              <div class="detail-card detail-card-wide">
+                <span>Defining alteration</span>
+                <strong id="molecularAlteration"></strong>
+              </div>
+
+              <div class="detail-card detail-card-wide">
+                <span>Naming basis</span>
+                <strong id="molecularNamingBasis"></strong>
+              </div>
+
+            </div>
+
+            <section class="details-section">
+
+              <h3>Defining genes</h3>
+
+              <div
+                id="molecularDefiningGenes"
+                class="gene-tags"
+              ></div>
+
+            </section>
+
+            <section class="details-section">
+
+              <h3>Common mutations</h3>
+
+              <div
+                id="molecularMutations"
+                class="gene-tags"
+              ></div>
+
+            </section>
+
+            <section class="details-section">
+
+              <h3>Evidence summary</h3>
+
+              <p id="molecularEvidence"></p>
+
+            </section>
+
+          </section>
+
+          <!-- METASTASIS PANEL -->
+
+          <section
+            class="detail-tab-panel"
+            data-panel="metastasis"
+            hidden
+          >
+
+            <section class="details-section">
+
+              <h3>Common metastatic sites</h3>
+
+              <div
+                id="detailMetastasis"
+                class="metastasis-list"
+              ></div>
+
+            </section>
+
+            <section class="details-section">
+
+              <h3>Clinical behaviour</h3>
+
+              <p id="metastasisBehaviour"></p>
+
+            </section>
+
+            <section class="details-section two-column-info">
+
+              <div>
+                <h3>Primary organ</h3>
+                <p id="metastasisOrgan"></p>
+              </div>
+
+              <div>
+                <h3>Body region</h3>
+                <p id="metastasisRegion"></p>
+              </div>
+
+            </section>
+
+          </section>
+
+          <!-- REFERENCES PANEL -->
+
+          <section
+            class="detail-tab-panel"
+            data-panel="references"
+            hidden
+          >
+
+            <section class="details-section">
+
+              <h3>Scientific review</h3>
+
+              <div class="review-status-row">
+
+                <span
+                  id="referenceReviewStatus"
+                  class="review-status-badge"
+                ></span>
+
+                <span id="referenceReviewDate"></span>
+
+              </div>
+
+            </section>
+
+            <section class="details-section">
+
+              <h3>Review notes</h3>
+
+              <p id="referenceReviewNotes"></p>
+
+            </section>
+
+            <section class="details-section">
+
+              <h3>Changes made</h3>
+
+              <p id="referenceChanges"></p>
+
+            </section>
+
+            <section class="details-section">
+
+              <h3>Sources</h3>
+
+              <div
+                id="referenceLinks"
+                class="reference-links"
+              ></div>
+
+            </section>
+
+          </section>
+
+        </article>
+
+      </aside>
+
+    </section>
+
+  </main>
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================== -->
+
+<script src="js/data.js"></script>
+<script src="js/search.js"></script>
+<script src="js/body.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/compare.js"></script>
+<script src="js/statistics.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
